@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aureon Bank — Professional Loan & Crypto App</title>
+<style>
+:root {
+  --brand: #004aad;
+  --brand-dark: #003380;
+  --muted: #6b7280;
+  --card-bg: #ffffff;
+  --page-bg: #f4f9ff;
+  --text: #0b1320;
+}
+body.dark {
+  --brand: #38bdf8;
+  --brand-dark: #0ea5e9;
+  --muted: #9ca3af;
+  --card-bg: #1e293b;
+  --page-bg: #0f172a;
+  --text: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: Arial, sans-serif; background: var(--page-bg); color: var(--text); transition: background 0.3s, color 0.3s; }
+header { background: linear-gradient(90deg,var(--brand),var(--brand-dark)); color:white; padding:22px 16px; text-align:center; box-shadow:0 4px 14px rgba(0,0,0,0.08); position:relative; }
+.header-flex { display:flex; align-items:center; justify-content:center; gap:12px; }
+.header-flex svg { height:48px; width:48px; }
+header h1 { margin:0; font-size:20px; }
+.dark-toggle { position:absolute; right:16px; top:22px; background: rgba(255,255,255,0.15); border:none; border-radius:20px; padding:6px 12px; cursor:pointer; color:white; font-size:13px; }
+.container { max-width:1100px; margin:24px auto; padding:0 16px; }
+.grid { display:grid; grid-template-columns:420px 1fr; gap:20px; align-items:start; }
+.card { background: var(--card-bg); padding:18px; border-radius:12px; box-shadow:0 6px 20px rgba(8,32,72,0.06); margin-bottom:20px; transition: background 0.3s; }
+.card h2 { margin:0 0 12px; color: var(--brand); font-size:18px; }
+label { display:block; margin-top:12px; font-size:13px; color: var(--muted); }
+input[type="number"], select, input[type="text"] { width:100%; padding:10px 12px; margin-top:6px; border-radius:8px; border:1px solid #e6eefb; background:#fbfdff; font-size:15px; }
+body.dark input, body.dark select { background:#0f172a; border:1px solid #334155; color: var(--text); }
+button.primary { margin-top:16px; width:100%; background: var(--brand); color:white; border:none; padding:12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:15px; }
+button.primary:hover { background: var(--brand-dark); }
+.result-metrics { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; }
+.metric { flex:1 1 140px; background:#fbfdff; border-radius:8px; padding:12px; border:1px solid #eef6ff; }
+body.dark .metric { background:#1e293b; border:1px solid #334155; }
+.metric h4 { margin:0; font-size:13px; color:var(--muted); }
+.metric p { margin:6px 0 0; font-size:15px; font-weight:700; color:var(--text); }
+table.compare { width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; }
+table.compare thead th { text-align:left; font-weight:700; padding:8px; background:#f6fbff; border-bottom:1px solid #eaf3ff; }
+body.dark table.compare thead th { background:#1e293b; border-color:#334155; }
+table.compare tbody td { padding:10px 8px; border-bottom:1px solid #f0f6fc; }
+body.dark table.compare tbody td { border-color:#334155; }
+tr.best { background: linear-gradient(90deg, rgba(0,74,173,0.04), rgba(0,74,173,0.02)); }
+body.dark tr.best { background: rgba(56,189,248,0.08); }
+.note { font-size:13px; color: var(--muted); margin-top:8px; }
+footer { max-width:1100px; margin:30px auto 60px; padding:0 16px; color:var(--muted); font-size:13px; text-align:center; }
+.chat-window { border:1px solid #eaf3ff; background:#fbfdff; border-radius:12px; height:220px; overflow-y:auto; padding:10px; margin-bottom:10px; font-size:14px; display:flex; flex-direction:column; }
+body.dark .chat-window { background:#0f172a; border-color:#334155; }
+.chat-msg { margin:6px 0; max-width:75%; padding:10px 12px; border-radius:12px; line-height:1.4; word-wrap:break-word; }
+.chat-user-msg { align-self:flex-end; background-color: var(--brand); color:white; border-bottom-right-radius:2px; }
+.chat-bot-msg { align-self:flex-start; background-color:#f0f4f8; border-bottom-left-radius:2px; padding-left:42px; position:relative; }
+body.dark .chat-bot-msg { background:#1e293b; }
+.chat-bot-msg::before { content:""; position:absolute; left:10px; top:10px; width:24px; height:24px; background-image:url('https://img.icons8.com/ios-filled/50/robot.png'); background-size:cover; border-radius:50%; }
+.discount-banner { padding:12px; border:1px solid #e8f2ff; border-radius:8px; background:#f8fbff; margin-top:12px; }
+body.dark .discount-banner { background:#1e293b; border-color:#334155; }
+@media(max-width:940px){ .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+<div class="header-flex">
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="gradAureon" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:#003380;stop-opacity:1"/>
+<stop offset="100%" style="stop-color:#38bdf8;stop-opacity:1"/>
+</linearGradient>
+</defs>
+<circle cx="80" cy="80" r="75" fill="url(#gradAureon)" stroke="#002766" stroke-width="3"/>
+<polygon points="80,35 115,95 45,95" fill="white" opacity="0.9"/>
+<polygon points="80,50 105,90 55,90" fill="#0ea5e9" opacity="0.95"/>
+<polygon points="80,65 95,85 65,85" fill="white" opacity="1"/>
+</svg>
+<h1 style="margin-left:12px;">Aureon Bank — Loan & Crypto Comparator</h1>
+</div>
+<button class="dark-toggle" id="dark-toggle">🌙 Dark Mode</button>
+</header>
+
+<div class="container">
+<div class="grid">
+<!-- LEFT -->
+<div>
+<div class="card">
+<h2>Loan Inputs</h2>
+<label for="loan-amount">Loan Amount</label>
+<input id="loan-amount" type="number" placeholder="e.g. 50000" min="0" />
+<label for="tenure">Tenure (months)</label>
+<input id="tenure" type="number" placeholder="e.g. 36" min="1" />
+<label for="apr">APR (%)</label>
+<input id="apr" type="number" step="0.01" placeholder="e.g. 5.0" min="0" />
+<label for="currency-select">Currency</label>
+<select id="currency-select">
+<option value="AED">AED (Dirham)</option>
+<option value="BTC">BTC (Bitcoin)</option>
+<option value="ETH">ETH (Ethereum)</option>
+</select>
+<button class="primary" id="calc-btn">Calculate & Compare</button>
+</div>
+
+<div class="card">
+<h2>Create Bank Account (UAE Rules)</h2>
+<label for="full-name">Full Name</label>
+<input id="full-name" type="text" placeholder="e.g. John Doe" />
+<label for="age">Age</label>
+<input id="age" type="number" placeholder="e.g. 25" min="18" />
+<label for="residency">Residency</label>
+<select id="residency">
+<option value="uae">UAE Resident</option>
+<option value="non-uae">Non-Resident</option>
+</select>
+<button class="primary" id="create-account-btn">Create Account</button>
+<div id="account-msg" class="note"></div>
+</div>
+
+<div class="card">
+<h2>Chat with EmBot</h2>
+<div id="chat-window" class="chat-window"></div>
+<input id="chat-input" type="text" placeholder
